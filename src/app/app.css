@@ -107,6 +107,12 @@
 	background: linear-gradient(180deg, #0f172a, #0b1222);
 	border-radius: 14px;
 	padding: 0.9rem;
+	cursor: pointer;
+}
+
+.card--active {
+	border-color: #38bdf8;
+	box-shadow: 0 0 0 1px #0369a1 inset;
 }
 
 .card__header {
@@ -146,6 +152,105 @@
 .chip--ok {
 	border-color: #14532d;
 	color: #86efac;
+}
+
+.chip--active {
+	border-color: #075985;
+	color: #7dd3fc;
+}
+
+.buzz-controller {
+	display: grid;
+	gap: 0.8rem;
+}
+
+.buzz-controller__surface {
+	border: 1px solid #334155;
+	border-radius: 14px;
+	padding: 0.9rem;
+	background: radial-gradient(circle at center, #111827 0%, #0b1220 70%);
+	display: grid;
+	gap: 0.9rem;
+	justify-items: center;
+}
+
+.buzz-button {
+	--button-intensity: 0;
+	width: 64px;
+	height: 64px;
+	border-radius: 50%;
+	border: 2px solid #e2e8f0;
+	cursor: default;
+	transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+	filter: brightness(calc(0.8 + (var(--button-intensity) * 0.45)));
+	box-shadow: inset 0 -8px 16px rgba(0, 0, 0, 0.45);
+}
+
+.buzz-button--pressed {
+	transform: scale(0.94);
+	box-shadow:
+		0 0 0 2px rgba(255, 255, 255, 0.22),
+		0 0 20px 3px currentColor,
+		inset 0 -3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.buzz-button--red {
+	width: 112px;
+	height: 112px;
+	background: radial-gradient(circle at 35% 35%, #fecaca, #dc2626 65%, #7f1d1d 100%);
+	color: #ef4444;
+}
+
+.buzz-rect-stack {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 0.5rem;
+	width: min(220px, 100%);
+}
+
+.buzz-rect {
+	--button-intensity: 0;
+	width: 100%;
+	height: 36px;
+	border-radius: 11px;
+	border: 2px solid #e2e8f0;
+	filter: brightness(calc(0.72 + (var(--button-intensity) * 0.55)));
+	box-shadow: inset 0 -6px 12px rgba(0, 0, 0, 0.4);
+	transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+}
+
+.buzz-rect--pressed {
+	transform: translateY(1px) scale(0.99);
+	box-shadow:
+		0 0 0 2px rgba(255, 255, 255, 0.24),
+		0 0 22px 4px currentColor,
+		inset 0 -2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.buzz-rect--blue {
+	background: linear-gradient(180deg, #93c5fd, #2563eb 60%, #1e3a8a);
+	color: #60a5fa;
+}
+
+.buzz-rect--orange {
+	background: linear-gradient(180deg, #fdba74, #f97316 60%, #9a3412);
+	color: #fb923c;
+}
+
+.buzz-rect--green {
+	background: linear-gradient(180deg, #86efac, #16a34a 60%, #14532d);
+	color: #4ade80;
+}
+
+.buzz-rect--yellow {
+	background: linear-gradient(180deg, #fef08a, #eab308 60%, #854d0e);
+	color: #fde047;
+}
+
+.buzz-controller__meta {
+	margin: 0;
+	font-size: 0.9rem;
+	color: #cbd5e1;
 }
 
 .buttons-grid {
@@ -272,12 +377,19 @@
 	filter: brightness(1.08);
 }
 
+.actions button:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+	filter: none;
+}
+
 .status {
 	border: 1px solid #64748b;
 	background: #111827;
 	border-radius: 12px;
 	padding: 1rem;
 	color: #f8fafc;
+	margin-bottom: 0.8rem;
 }
 
 .status p {

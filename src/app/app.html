@@ -21,7 +21,7 @@
       <p><strong>Nombre:</strong> {{ selectedReceiverName }}</p>
       <p>
         <strong>Hora de selección:</strong>
-        {{ selectedAt ? (selectedAt | date: 'HH:mm:ss.SSS') : '—' }}
+        {{ selectedAt ? (selectedAt | date: 'HH:mm:ss') : '—' }}h
       </p>
       @if (unselectedAt) {
         <p>
@@ -30,6 +30,86 @@
         </p>
       }
     </section>
+
+    @if (isReceiverSelected) {
+      <section class="status">
+        <p><strong>Mandos conectados al receptor BUZZ:</strong> {{ controllers.length }}</p>
+        <p>
+          <strong>Última actualización:</strong>
+          {{ lastControllersUpdateAt ? (lastControllersUpdateAt | date: 'HH:mm:ss') : '—' }}h
+        </p>
+      </section>
+
+      @if (controllers.length === 0) {
+        <p class="error">
+          Receptor seleccionado, pero no se detectan mandos en Gamepad API. Pulsa un botón en cada mando.
+        </p>
+      } @else {
+        <section class="controllers">
+          @for (controller of controllers; track controller.index) {
+            <article
+              class="card buzz-controller"
+              [class.card--active]="controller.index === selectedControllerIndex"
+              (click)="selectController(controller.index)"
+            >
+              <header class="card__header">
+                <h2>Mando #{{ controller.displayIndex }}</h2>
+                @if (controller.index === selectedControllerIndex) {
+                  <span class="chip chip--active">Activo</span>
+                } @else if (controller.isLikelyBuzz) {
+                  <span class="chip chip--ok">BUZZ probable</span>
+                } @else {
+                  <span class="chip">Genérico</span>
+                }
+              </header>
+
+              <div class="buzz-controller__surface">
+                <div
+                  class="buzz-button buzz-button--red"
+                  [class.buzz-button--pressed]="isButtonPressed(controller, 0)"
+                  [style.--button-intensity]="buttonValue(controller, 0)"
+                  role="img"
+                  aria-label="Botón rojo"
+                ></div>
+
+                <div class="buzz-rect-stack">
+                  <div
+                    class="buzz-rect buzz-rect--blue"
+                    [class.buzz-rect--pressed]="isButtonPressed(controller, 1)"
+                    [style.--button-intensity]="buttonValue(controller, 1)"
+                    role="img"
+                    aria-label="Botón azul"
+                  ></div>
+                  <div
+                    class="buzz-rect buzz-rect--orange"
+                    [class.buzz-rect--pressed]="isButtonPressed(controller, 2)"
+                    [style.--button-intensity]="buttonValue(controller, 2)"
+                    role="img"
+                    aria-label="Botón naranja"
+                  ></div>
+                  <div
+                    class="buzz-rect buzz-rect--green"
+                    [class.buzz-rect--pressed]="isButtonPressed(controller, 3)"
+                    [style.--button-intensity]="buttonValue(controller, 3)"
+                    role="img"
+                    aria-label="Botón verde"
+                  ></div>
+                  <div
+                    class="buzz-rect buzz-rect--yellow"
+                    [class.buzz-rect--pressed]="isButtonPressed(controller, 4)"
+                    [style.--button-intensity]="buttonValue(controller, 4)"
+                    role="img"
+                    aria-label="Botón amarillo"
+                  ></div>
+                </div>
+              </div>
+
+              <p class="buzz-controller__meta">Pulsados ahora: <strong>{{ activeButtons(controller) }}</strong></p>
+            </article>
+          }
+        </section>
+      }
+    }
 
     @if (errorMessage) {
       <p class="error">{{ errorMessage }}</p>
