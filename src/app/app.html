@@ -1,0 +1,48 @@
+<main class="app">
+  <h1>{{ title }}</h1>
+
+  @if (!isWebHidSupported) {
+    <p class="error">Tu navegador no soporta WebHID.</p>
+  } @else {
+    <p class="info">
+      <strong>Interfaz de conexión de mandos:</strong>
+      {{ isConnectionUiVisible ? 'Visible' : 'Oculta' }}
+    </p>
+
+    <div class="actions">
+      <button type="button" (click)="selectReceiver()">Seleccionar receptor BUZZ</button>
+        <button type="button" (click)="unselectReceiver()" [disabled]="!isReceiverSelected">
+          Deseleccionar receptor BUZZ
+        </button>
+    </div>
+
+    <section class="status">
+      <p><strong>Receptor seleccionado:</strong> {{ isReceiverSelected ? 'Sí' : 'No' }}</p>
+      <p><strong>Nombre:</strong> {{ selectedReceiverName }}</p>
+      <p>
+        <strong>Hora de selección:</strong>
+        {{ selectedAt ? (selectedAt | date: 'HH:mm:ss.SSS') : '—' }}
+      </p>
+      @if (unselectedAt) {
+        <p>
+          <strong>Hora de desconexión de selección:</strong>
+          {{ unselectedAt | date: 'HH:mm:ss' }}h
+        </p>
+      }
+    </section>
+
+    @if (errorMessage) {
+      <p class="error">{{ errorMessage }}</p>
+    }
+
+    @if (actionMessage) {
+      <p class="error">
+        {{ actionMessage }}
+        @if (actionAt) {
+          <br />
+          Hora: {{ actionAt | date: 'HH:mm:ss' }}h
+        }
+      </p>
+    }
+  }
+</main>
